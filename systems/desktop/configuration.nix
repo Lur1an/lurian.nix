@@ -18,6 +18,7 @@ in {
   _module.args = {inherit machineConfig;};
   imports = [
     ./hardware-configuration.nix
+    ./nix-cache.nix
     ./openrgb.nix
     ./qemu.nix
     ./treehouse.nix

@@ -628,6 +628,14 @@ in {
             action = ":Git ";
           }
 
+          # Octo GitHub integration; in-buffer review mappings use Octo's <localleader> defaults.
+          {
+            mode = "n";
+            key = "<leader>oa";
+            action = "<cmd>Octo actions<CR>";
+            options.desc = "octo actions";
+          }
+
           # vim-tmux-navigator wins over NvChad's window-navigation mappings.
           {
             mode = "n";

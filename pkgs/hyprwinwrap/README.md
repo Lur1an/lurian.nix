@@ -7,7 +7,8 @@ vendored copy before commit `b5c24a9`. The original source came from
 Builds with the same Hyprland package and compiler as the compositor. Updated for
 Hyprland `f6e3a723abdbe64e2d0b36fda9f8985e5b6e040e`: window metadata/state,
 layout targets, render contexts/presentations, configuration values, and the
-`commitWindow(bool)` hook ABI. Future Hyprland updates may require another port.
+`commitWindow(bool)` hook ABI. Also builds against nixpkgs Hyprland `0.57.2`, which
+is now the compositor package. Future Hyprland updates may require another port.
 
 The existing Lua configuration is supported:
 

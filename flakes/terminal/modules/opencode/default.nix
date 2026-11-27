@@ -48,10 +48,8 @@ in {
             }) ["kubectl" "kubectl *" "terraform" "terraform *"];
           providers.zai-coding-plan.settings.timeout = 600000;
         };
-      };
-      xdg.configFile."opencode/cli.json".text = builtins.toJSON (
-        {
-          "$schema" = "https://opencode.ai/v2/cli.json";
+        # Written to cli.json; other modules can merge plugins and keybinds in.
+        cli = {
           leader.timeout = 1000;
           keybinds = {
             "prompt.editor" = "ctrl+e";
@@ -68,9 +66,8 @@ in {
             notifications = true;
             sound = false;
           };
-        }
-        // lib.optionalAttrs cfg.wal.enable {theme.name = "wal";}
-      );
+        };
+      };
       xdg.configFile."opencode/AGENTS.md".source = cfg.agents_md_path;
     }
     {
@@ -82,6 +79,7 @@ in {
       cfg.skills;
     }
     (lib.mkIf cfg.wal.enable {
+      programs.opencode.cli.theme.name = "wal";
       lurian.terminal.wal.templates."opencode-wal.json" = ./wal.json;
       xdg.configFile."opencode/themes/wal.json".source = cfg.wal.linkWal "opencode-wal.json";
     })

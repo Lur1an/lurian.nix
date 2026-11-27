@@ -8,7 +8,8 @@
   secondary = "desc:GIGA-BYTE TECHNOLOGY CO. LTD. M28U 22110B009657";
   primaryWaybar = "GIGA-BYTE TECHNOLOGY CO., LTD. M28U 22110B009629";
   opencodeWeb = pkgs.writeShellScript "opencode-web" ''
-    export PATH=${lib.makeBinPath ([config.programs.opencode.package] ++ config.programs.opencode.extraPackages)}
+    # Expose the user and system profiles so agents (e.g. `claude`) and shell tools resolve like a login shell.
+    export PATH=${lib.makeBinPath ([config.programs.opencode.package] ++ config.programs.opencode.extraPackages)}:${config.home.profileDirectory}/bin:/run/wrappers/bin:/run/current-system/sw/bin
     # Register this server for automatic discovery by terminal clients.
     exec opencode serve --service --port 4098 --hostname 127.0.0.1
   '';

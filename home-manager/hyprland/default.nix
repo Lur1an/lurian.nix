@@ -1,5 +1,4 @@
 {
-  inputs,
   lib,
   pkgs,
   config,
@@ -179,7 +178,6 @@ in {
     wayland.windowManager.hyprland = {
       enable = true;
       configType = "lua";
-      package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
       plugins = [];
       settings = {};
       systemd.enable = false;

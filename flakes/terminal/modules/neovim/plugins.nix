@@ -178,15 +178,10 @@ in {
           enable = cfg.lsps.html.enable;
           package = pkgs.vscode-langservers-extracted;
         };
-        basedpyright = {
-          enable = cfg.lsps.basedpyright.enable;
-          package = pkgs.basedpyright;
-          config.settings.basedpyright.analysis = {
-            diagnosticMode = "workspace";
-            extraPaths = ["./.devenv/state/venv/lib/python3.12/site-packages"];
-            typeCheckingMode = "basic";
-            reportMissingTypeStubs = false;
-          };
+        ty = {
+          enable = cfg.lsps.ty.enable;
+          package = pkgs.ty;
+          config.settings.ty.diagnosticMode = "workspace";
         };
       };
 
@@ -235,7 +230,12 @@ in {
 
         which-key = {
           enable = true;
-          settings = {};
+          settings.spec = [
+            {
+              __unkeyed-1 = "<leader>o";
+              group = "octo";
+            }
+          ];
         };
 
         nvim-tree = {
@@ -559,6 +559,14 @@ in {
         diffview = {
           enable = true;
           package = pkgs.vimPlugins.diffview-plus-nvim;
+        };
+
+        octo = {
+          enable = true;
+          settings = {
+            picker = "telescope";
+            enable_builtin = true;
+          };
         };
 
         treesitter = {

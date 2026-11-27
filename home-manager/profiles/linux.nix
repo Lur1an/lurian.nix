@@ -51,7 +51,7 @@
       helm_ls.enable = true;
       marksman.enable = true;
       html.enable = true;
-      basedpyright.enable = true;
+      ty.enable = true;
     };
     wal.enable = true;
     matugen.enable = true;
@@ -65,9 +65,7 @@
     zshAi.enable = true;
   };
 
-  programs.opencode.package = pkgs.opencode;
-
-  programs.zsh.shellAliases.update = "find ~/.config -name '*hm-bak' -delete && find ~/.mozilla -name '*hm-bak' -delete && sudo nixos-rebuild switch --flake";
+  programs.zsh.shellAliases.update = "find ~/.config -name '*hm-bak' -delete && find ~/.mozilla -name '*hm-bak' -delete && nixos-rebuild switch --sudo --flake";
 
   rust = {
     debugger.enable = true;
@@ -158,7 +156,7 @@
     yamlfix
     yaml-language-server
     tailwindcss-language-server
-    basedpyright
+    ty
     docker-compose-language-service
     dockerfile-language-server
     isort

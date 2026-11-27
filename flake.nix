@@ -23,12 +23,6 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    # Wayland/Hyprland
-    hyprland.url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
-    hyprland.inputs.nixpkgs.follows = "nixpkgs";
-    xdg-portal-hyprland.url = "github:hyprwm/xdg-desktop-portal-hyprland";
-    xdg-portal-hyprland.inputs.nixpkgs.follows = "nixpkgs";
-
     qmd = {
       # Adds an overridable acceleration argument and the corresponding CUDA
       # runtime libraries for node-llama-cpp's prebuilt backend.

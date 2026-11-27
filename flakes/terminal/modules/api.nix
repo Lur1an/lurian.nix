@@ -20,7 +20,7 @@
     "helm_ls"
     "marksman"
     "html"
-    "basedpyright"
+    "ty"
   ];
 in {
   options.lurian.terminal = {
