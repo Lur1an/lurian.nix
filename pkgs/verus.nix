@@ -10,6 +10,7 @@
   pkg-config,
   writeShellScriptBin,
   z3,
+  zstd,
 }: let
   rev = "e7af09458c63821995e87fd1468731d54fc1c56d";
   # Verus requires this exact solver version, independently of nixpkgs updates.
@@ -49,6 +50,7 @@ in
 
     buildInputs = [
       openssl
+      zstd
     ];
     nativeBuildInputs = [
       makeWrapper

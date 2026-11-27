@@ -10,6 +10,7 @@
   go,
   perl,
   pkg-config,
+  zstd,
 }: let
   # build.rs downloads these at build time; prefetch them for the sandbox.
   pdfium = fetchzip {
@@ -43,6 +44,10 @@ in
       perl
       pkg-config
       rustPlatform.bindgenHook
+    ];
+
+    buildInputs = [
+      zstd
     ];
 
     dontUseCmakeConfigure = true;
