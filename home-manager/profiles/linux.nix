@@ -14,6 +14,7 @@
     ../quickshell
     ../mimeapps.nix
     ../git.nix
+    ../proton-pass.nix
     ../rofi
     ../waybar
     ../k9s
@@ -61,7 +62,6 @@
     zsh.enable = true;
     omp.enable = true;
     lazygit.enable = true;
-    opencommit.enable = true;
     zshAi.enable = true;
   };
 
@@ -85,9 +85,6 @@
     ++ machineConfig.bookmarks;
 
   xdg.mimeApps.defaultApplications."x-scheme-handler/codex" = "chatgpt.desktop";
-
-  # Persist the CLI session key across reboots using GNOME Keyring.
-  home.sessionVariables.PROTON_PASS_LINUX_KEYRING = "dbus";
 
   home.packages = with pkgs; [
     # Dev Apps

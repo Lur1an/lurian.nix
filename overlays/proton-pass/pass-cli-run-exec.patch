@@ -1,0 +1,18 @@
+--- a/pass-cli/src/commands/run.rs
++++ b/pass-cli/src/commands/run.rs
+@@ -366,6 +366,15 @@
+     let program = &command_args[0];
+     let args = &command_args[1..];
+ 
++    // Nothing to mask: replace this process with the command so it keeps the
++    // real terminal (TUIs need one), its own signals and its exit code.
++    #[cfg(unix)]
++    if no_masking {
++        use std::os::unix::process::CommandExt;
++        let err = Command::new(program).args(args).envs(&resolved_env).exec();
++        return Err(err).with_context(|| format!("Failed to execute command: {program}"));
++    }
++
+     // Create masking regex if needed
+     let masking_regex = if no_masking {
+         None

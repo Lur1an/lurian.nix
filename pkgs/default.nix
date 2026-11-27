@@ -19,10 +19,7 @@
     cargo = verusRustToolchain;
     rustc = verusRustToolchain;
   };
-  vulpineos = pkgs.callPackage ./vulpine {};
 in {
-  inherit vulpineos;
-
   donsetch = pkgs.callPackage ./donsetch.nix {};
   excalidraw-cli = pkgs.callPackage ./excalidraw-cli.nix {};
   mcp-excalidraw-server = pkgs.callPackage ./mcp-excalidraw-server.nix {};
@@ -33,7 +30,6 @@ in {
     rustPlatform = verusRustPlatform;
     rustToolchain = verusRustToolchain;
   };
-  vulpineos-image = pkgs.callPackage ./vulpine/image.nix {inherit vulpineos;};
 
   hyprwinwrap = pkgs.callPackage ./hyprwinwrap {};
 }

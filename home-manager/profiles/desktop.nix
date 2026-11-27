@@ -10,8 +10,10 @@
   opencodeWeb = pkgs.writeShellScript "opencode-web" ''
     # Expose the user and system profiles so agents (e.g. `claude`) and shell tools resolve like a login shell.
     export PATH=${lib.makeBinPath ([config.programs.opencode.package] ++ config.programs.opencode.extraPackages)}:${config.home.profileDirectory}/bin:/run/wrappers/bin:/run/current-system/sw/bin
-    # Register this server for automatic discovery by terminal clients.
-    exec opencode serve --service --port 4098 --hostname 127.0.0.1
+    # Register this server for automatic discovery by terminal clients, with the
+    # `pass://` references from the user environment resolved.
+    exec ${lib.getExe pkgs.proton-pass-cli} run --no-masking -- \
+      opencode serve --service --port 4098 --hostname 127.0.0.1
   '';
 in {
   imports = [

@@ -29,6 +29,8 @@
     qmd = inputs.qmd.packages.${final.stdenv.hostPlatform.system}.default.override {
       acceleration = "cuda";
     };
+
+    proton-pass-cli = import ./proton-pass {inherit (prev) proton-pass-cli;};
   };
   # When applied, the unstable nixpkgs set (declared in the flake inputs) will
   # be accessible through 'pkgs.unstable'

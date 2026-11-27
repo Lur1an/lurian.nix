@@ -13,9 +13,7 @@
     ./hyprland.nix
     ./polkit.nix
     ./greetd.nix
-    ./vulpineos.nix
   ];
-  lurian.vulpineos.enable = true;
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
@@ -135,6 +133,8 @@
   };
 
   services.gnome.gnome-keyring.enable = true;
+  # SSH keys come from the Proton Pass agent (home-manager/proton-pass.nix).
+  services.gnome.gcr-ssh-agent.enable = false;
   programs.seahorse.enable = true;
   virtualisation.docker = {
     enable = true;

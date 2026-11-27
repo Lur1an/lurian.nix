@@ -5,6 +5,8 @@ return function(machine)
 	hl.env("WLR_DRM_NO_ATOMIC", "1")
 	hl.env("ELECTRON_OZONE_PLATFORM_HINT", "wayland")
 	hl.env("ELECTRON_ENABLE_WAYLAND", "1")
+	-- Apps started from Hyprland don't get the shells' SSH_AUTH_SOCK.
+	hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/proton-pass-agent")
 
 	for _, monitor in ipairs(machine.monitors) do
 		hl.monitor(monitor)
