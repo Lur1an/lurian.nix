@@ -280,6 +280,8 @@ in {
       historyLimit = 50000;
       extraConfig = ''
         set -as terminal-features ",*:RGB"
+        # tmux 3.8 defaults to builtin light/dark themes; use the terminal's palette.
+        set -g theme terminal
         set -g focus-events on
         set -g set-clipboard on
         set -g renumber-windows on

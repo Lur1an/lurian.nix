@@ -2,7 +2,7 @@
   # `pass://` references, not secrets. Programs that need the values run through
   # `pass-cli run --no-masking`, which resolves them at launch.
   secretRefs = {
-    OPENROUTER_API_KEY = "pass://Personal/opencode/openrouter-api-key";
+    OPENROUTER_API_KEY = "pass://Personal/openrouter/key";
     SLACK_MCP_XOXC_TOKEN = "pass://Personal/slack-mcp/xoxc";
     SLACK_MCP_XOXD_TOKEN = "pass://Personal/slack-mcp/xoxd";
   };
